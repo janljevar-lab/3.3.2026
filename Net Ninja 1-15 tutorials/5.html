@@ -1,0 +1,87 @@
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3.0.2"></script>
+    <style>
+            button {
+            background-color: rgb(187, 144, 144);
+            cursor: pointer;
+            margin: 20px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: flex;
+            }
+            .box{
+            padding: 100px 0;
+            width: 400px;
+            text-align: center;
+            background-color: rgb(172, 172, 172);
+            margin: 20px;
+            display: inline-block;
+            }
+            body{
+            background: #eee;
+            max-width: 960px;
+            margin: 20px auto;
+            }
+            p, h3, ul{
+            margin: 0;
+            padding: 0;
+            }
+            li{
+            list-style-type: none;
+            background: #fff;
+            margin: 20px auto;
+            padding: 10px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            }
+            li.fav{
+            background: #ff9ed2;
+            color: white;
+            }
+    </style>
+</head>
+<body>
+    <h1>hello vue</h1>
+
+    <!vprašaj patrika>
+
+    <div id="app">
+            <div v-if="showbooks"> 
+                <ul>
+                    <li v-for="book in books" :class="{ fav: book.isFav }" @click="toggleFav(book)">
+                        <img :src="book.img" :alt="book.title">
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+                    </li>
+                </ul>
+            </div>
+
+            <button @click="toggleShowBooks">
+                <span v-if="showbooks">hide books</span>
+                <span v-else>show books</span>
+            </button>
+            <br>
+
+            <button v-on:click="age++">povečaj</button>
+            <div>{{age}}</div>
+            <button v-on:click="age--">zmanjšaj</button>
+            <div @click="changeTitle('tretji title')">kolo</div>
+
+            <br>
+            <div class="box" @mouseover="handleEvent($event, 5)">mouse over (enter)</div> <br>
+            <div class="box" @mouseleave="handleEvent">mouseleave</div><br>
+            <div class="box" @dblclick="handleEvent">duble click</div><br>
+            <div class="box" @mousemove="handleMouseEvent">pozicija - {{x}} {{y}}</div><br>
+
+            <a v-bind:href="url">Pohan sir</a>
+
+        <script src="app.js"></script>
+    </div>
+</body>
+</html>
